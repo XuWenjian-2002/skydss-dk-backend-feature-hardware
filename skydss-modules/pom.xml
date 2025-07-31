@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.skydss</groupId>
+        <artifactId>skydss</artifactId>
+        <version>3.6.4</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>skydss-system</module>
+        <module>skydss-gen</module>
+        <module>skydss-job</module>
+        <module>skydss-file</module>
+        <module>skydss-datacenter</module>
+        <module>skydss-debugdemo</module>
+        <module>skydss-manage</module>
+        <module>skydss-dataaccess</module>
+        <module>skydss-activiti</module>
+        <module>skydss-dataaccessplatform</module>
+        <module>skydss-flightservice</module>
+        <module>skydss-thirdparty</module>
+        <module>skydss-hardware</module>
+        <module>skydss-aviation</module>
+    </modules>
+
+    <artifactId>skydss-modules</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        skydss-modules业务模块
+    </description>
+
+</project>

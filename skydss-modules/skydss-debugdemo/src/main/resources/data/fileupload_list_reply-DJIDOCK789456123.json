@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "device_sn": "DJIDOCK789456123",
+      "list": [
+        {
+          "boot_index": 1111,
+          "end_time": 1659427398806,
+          "size": 33789,
+          "start_time": 1654070968655
+        },
+        {
+          "boot_index": 22222,
+          "end_ime": 1659427398806,
+          "size": 33789,
+          "start_time": 1659427398806
+        }
+      ],
+      "module": "3",
+      "result": 0
+    },
+    {
+      "device_sn": "DJIDRONE789456123",
+      "list": [
+        {
+          "boot_index": 11111,
+          "end_time": 1659427398806,
+          "size": 36772,
+          "start_time": 1659427398806
+        },
+        {
+          "boot_index": 22222,
+          "end_ime": 1659427398806,
+          "size": 33789,
+          "start_time": 1659427398806
+        }
+      ],
+      "module": "0",
+      "result": 0
+    }
+  ],
+  "result": 0
+}

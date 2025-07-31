@@ -1,0 +1,43 @@
+# Tomcat
+server:
+  port: 9304
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: skydss-manage
+  profiles:
+    # 环境配置
+    active: zc
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        # 服务注册地址
+        namespace: b4ea8433-d89f-4eb2-bf1b-ceea0263b844
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.102:30006}
+      config:
+        username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+        password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+        # 配置中心地址
+        namespace: b4ea8433-d89f-4eb2-bf1b-ceea0263b844
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.102:30006}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+
+  #"关闭缓存, 即时刷新"
+  #spring.freemarker.cache=false
+  #spring.thymeleaf.cache=true  如果开启此处会导致每次输入删除都会自动刷新哪怕你没保存
+
+  devtools:
+    restart:
+      #热部署生效
+      enabled: true
+      #设置重启的目录,添加那个目录的文件需要restart
+      additional-paths: src/main/java
+      exclude: WEB-INF/**

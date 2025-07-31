@@ -1,0 +1,17 @@
+{
+  "positions": [
+    {
+      "height": 300.0,
+      "latitude": 23.808734754,
+      "longitude": 108.2204118284
+    },
+    {
+      "height": 300.0,
+      "latitude": 22.5769156186,
+      "longitude": 108.2080563337
+    }
+  ],
+  "color": "rgba(173, 173, 173, 1.00)",
+  "fillColor": "rgba(0, 0, 0, 0)"
+}
+

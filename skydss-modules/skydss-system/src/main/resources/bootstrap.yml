@@ -1,0 +1,34 @@
+# Tomcat
+server:
+  port: 9301
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: skydss-system
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        namespace: eebaa479-0254-48b7-903b-22eafa9474c6
+        # 服务注册地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+      config:
+        namespace: eebaa479-0254-48b7-903b-22eafa9474c6
+        # 配置中心地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+
+
+
+
+

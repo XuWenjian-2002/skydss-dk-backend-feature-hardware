@@ -1,0 +1,6 @@
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value> <!-- 数据块复制因子，根据集群情况调整 -->
+    </property>
+</configuration>

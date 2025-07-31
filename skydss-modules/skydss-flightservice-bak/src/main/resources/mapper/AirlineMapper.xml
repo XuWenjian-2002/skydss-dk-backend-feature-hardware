@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.AirlineMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.Airline" id="AirlineResult">
+        <result property="airlineId"       column="airline_id"       />
+        <result property="airlineName"    column="airline_name"    />
+        <result property="type"     column="type"     />
+        <result property="isLock"  column="islock"  />
+        <result property="uavRouteReq"  column="uavroutereq"   jdbcType="OTHER" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler" />
+        <result property="createBy"       column="create_by"       />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateBy"       column="update_by"       />
+        <result property="updateTime"     column="update_time"     />
+    </resultMap>
+
+    <sql id="selectAirlineVo">
+        select airline_id, airline_name, type, islock,uavroutereq,create_by,create_time,update_by,create_by,update_time
+        from flight_airline
+    </sql>
+    <select id="getAirLineByAirlineId" parameterType="com.skydss.flightservice.domain.entity.Airline" resultMap="AirlineResult">
+        <include refid="selectAirlineVo"/>
+        where airline_id = #{airlineId}
+    </select>
+
+    <insert id="insertAirLine" parameterType="com.skydss.flightservice.domain.entity.Airline">
+        insert into flight_airline  (
+        <if test="airlineId != null and airlineId != '' ">airline_id,</if>
+        <if test="airlineName != null and airlineName != '' ">airline_name, </if>
+        <if test="type != null and type != '' ">type, </if>
+        <if test="isLock != null and isLock != '' ">islock, </if>
+        <if test="uavRouteReq != null and uavRouteReq != ''">uavroutereq,</if>
+        <if test="createBy != null and createBy != ''">create_by,</if>
+        create_time
+        )values(
+        <if test="airlineId != null and airlineId != '' ">#{airlineId},</if>
+        <if test="airlineName != null and airlineName != '' ">#{airlineName}, </if>
+        <if test="type != null and type != '' ">#{type}, </if>
+        <if test="isLock != null and isLock != '' ">#{islock}, </if>
+        <if test="uavRouteReq != null and uavRouteReq != ''">(#{uavRouteReq, typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler}::jsonb),</if>
+        <if test="createBy != null and createBy != ''">#{createBy},</if>
+        now()
+        )
+    </insert>
+
+</mapper>

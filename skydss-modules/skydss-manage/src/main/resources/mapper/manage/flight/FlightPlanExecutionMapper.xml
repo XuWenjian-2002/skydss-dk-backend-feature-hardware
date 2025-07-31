@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.manage.mapper.FlightPlanExecutionMapper">
+
+    <resultMap type="com.skydss.manage.entity.FlightPlanExecution" id="flightPlanExecutionMap">
+        <result property="id" column="id"/>
+        <result property="flightPlanId" column="flight_plan_id"/>
+        <result property="actualStartTime" column="actual_start_time"/>
+        <result property="actualEndTime" column="actual_end_time"/>
+        <result property="shipLoadPerson" column="ship_load_person"/>
+        <result property="receiveUnloadPerson" column="receive_unload_person"/>
+        <result property="isCarryCargo" column="is_carry_cargo"/>
+        <result property="aircraftId" column="aircraft_id"/>
+        <result property="carrierId" column="carrier_id"/>
+        <result property="actualLoadVolume" column="actual_load_volume"/>
+        <result property="actualLoadWeight" column="actual_load_weight"/>
+        <result property="controlLinkTypeId" column="control_link_type_id"/>
+        <result property="takeoffAirportId" column="takeoff_airport_id"/>
+        <result property="landAirportId" column="land_airport_id"/>
+        <result property="airspaceRouteId" column="airspace_route_id"/>
+        <result property="distanceFlown" column="distance_flown"/>
+        <result property="durationFlown" column="duration_flown"/>
+        <result property="totalTimes" column="total_times"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+</mapper>

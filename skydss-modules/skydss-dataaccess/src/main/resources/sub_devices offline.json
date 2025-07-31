@@ -1,0 +1,15 @@
+{
+  "tid": "2a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p",
+  "bid": "3q7r8s9t-0u1v-2w3x-4y5z-6a7b8c9d0e1",
+  "method": "update_topo",
+  "timestamp": 1726131406319,
+  "data": {
+    "domain": "3",
+    "type": 2,
+    "sub_type": 0,
+    "device_secret": "device_secret",
+    "nonce": "nonce",
+    "thing_version": "1.1.2",
+    "sub_devices": []
+  }
+}

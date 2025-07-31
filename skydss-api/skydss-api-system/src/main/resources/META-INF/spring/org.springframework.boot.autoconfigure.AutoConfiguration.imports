@@ -1,0 +1,5 @@
+com.skydss.system.api.factory.RemoteUserFallbackFactory
+com.skydss.system.api.factory.RemoteLogFallbackFactory
+com.skydss.system.api.factory.RemoteFileFallbackFactory
+com.skydss.system.api.factory.RemoteDataCenterFallbackFactory
+com.skydss.system.api.factory.RemoteManageFallbackFactory

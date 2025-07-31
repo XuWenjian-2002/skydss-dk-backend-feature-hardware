@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: skydss-debugdemo
+
+server:
+  port: 8081
+
+mqtt:
+  host: 192.168.1.107
+  port: 62001
+  username: djitest
+  password: 6789@jkl
+  client-id: spring-boot-mqtt-client
+
+cloud-sdk:
+  mqtt:
+    # Topics that need to be subscribed when initially connecting to mqtt, multiple topics are divided by ",".
+    inbound-topic: sys/product/+/status_reply,thing/product/+/requests_reply,thing/product/+/services
+
+logging:
+  level:
+    com.skydss: debug
+  file:
+    name: logs/skydss-debugdemo.log
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

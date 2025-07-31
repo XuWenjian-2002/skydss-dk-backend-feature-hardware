@@ -1,0 +1,142 @@
+{
+  "80-0-0": {
+    "gimbal_pitch": 0,
+    "gimbal_roll": 0,
+    "gimbal_yaw": -52.892492455909768,
+    "payload_index": "80-0-0",
+    "zoom_factor": 0.56782334384858046
+  },
+  "activation_time": 1706039834,
+  "attitude_head": -52.8,
+  "attitude_pitch": -1.5,
+  "attitude_roll": 0,
+  "battery": {
+    "batteries": [
+      {
+        "capacity_percent": 60,
+        "firmware_version": "26.03.00.48",
+        "high_voltage_storage_days": 3,
+        "index": 0,
+        "loop_times": 35,
+        "sn": "6Q7PLAXDA0019P",
+        "sub_type": 0,
+        "temperature": 25.5,
+        "type": 0,
+        "voltage": 15340
+      }
+    ],
+    "capacity_percent": 60,
+    "landing_power": 0,
+    "remain_flight_time": 0,
+    "return_home_power": 16
+  },
+  "best_link_gateway": "DJIDOCK789456123",
+  "cameras": [
+    {
+      "camera_mode": 4,
+      "liveview_world_region": {
+        "bottom": 0.55723047256469727,
+        "left": 0.42207100987434387,
+        "right": 0.55378919839859,
+        "top": 0.42712181806564331
+      },
+      "payload_index": "80-0-0",
+      "photo_state": 0,
+      "record_time": 0,
+      "recording_state": 0,
+      "remain_photo_num": 5884,
+      "remain_record_duration": 0,
+      "wide_calibrate_farthest_focus_value": 30,
+      "wide_calibrate_nearest_focus_value": 79,
+      "wide_exposure_mode": 1,
+      "wide_exposure_value": 16,
+      "wide_focus_mode": 0,
+      "wide_focus_state": 0,
+      "wide_focus_value": 30,
+      "wide_iso": 7,
+      "wide_max_focus_value": 79,
+      "wide_min_focus_value": 30,
+      "wide_shutter_speed": 40,
+      "zoom_calibrate_farthest_focus_value": 30,
+      "zoom_calibrate_nearest_focus_value": 79,
+      "zoom_exposure_mode": 1,
+      "zoom_exposure_value": 16,
+      "zoom_factor": 6.999994214380596,
+      "zoom_focus_mode": 0,
+      "zoom_focus_state": 0,
+      "zoom_focus_value": 30,
+      "zoom_iso": 7,
+      "zoom_max_focus_value": 79,
+      "zoom_min_focus_value": 30,
+      "zoom_shutter_speed": 40
+    }
+  ],
+  "country": "CN",
+  "distance_limit_status": {
+    "distance_limit": 5000,
+    "is_near_distance_limit": 0,
+    "state": 0
+  },
+  "elevation": 0,
+  "gear": 1,
+  "height": 39.33477783203125,
+  "height_limit": 500,
+  "home_distance": 0.0034315877128392458,
+  "horizontal_speed": 0,
+  "is_near_area_limit": 1,
+  "is_near_height_limit": 0,
+  "latitude": 23.044895511551093,
+  "longitude": 113.77977161183644,
+  "maintain_status": {
+    "maintain_status_array": [
+      {
+        "last_maintain_flight_sorties": 0,
+        "last_maintain_flight_time": 0,
+        "last_maintain_time": 0,
+        "last_maintain_type": 1,
+        "state": 0
+      },
+      {
+        "last_maintain_flight_sorties": 0,
+        "last_maintain_flight_time": 0,
+        "last_maintain_time": 0,
+        "last_maintain_type": 2,
+        "state": 0
+      },
+      {
+        "last_maintain_flight_sorties": 0,
+        "last_maintain_flight_time": 0,
+        "last_maintain_time": 0,
+        "last_maintain_type": 3,
+        "state": 0
+      }
+    ]
+  },
+  "mode_code": 0,
+  "night_lights_state": 0,
+  "obstacle_avoidance": {
+    "downside": 1,
+    "horizon": 1,
+    "upside": 1
+  },
+  "position_state": {
+    "gps_number": 30,
+    "is_fixed": 2,
+    "quality": 5,
+    "rtk_number": 39
+  },
+  "rc_lost_action": 2,
+  "rid_state": true,
+  "rth_altitude": 100,
+  "storage": {
+    "total": 60368000,
+    "used": 56000
+  },
+  "total_flight_distance": 438618.84436408721,
+  "total_flight_sorties": 264,
+  "total_flight_time": 113867.31745486706,
+  "track_id": "",
+  "vertical_speed": 0,
+  "wind_direction": 0,
+  "wind_speed": 0
+}

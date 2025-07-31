@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.PointActionDictMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.PointActionDictEntity" id="pointActionDictMap">
+        <result property="id" column="id"/>
+        <result property="typeCode" column="type_code"/>
+        <result property="typeName" column="type_name"/>
+        <result property="paramName" column="param_name"/>
+        <result property="paramDesc" column="param_desc"/>
+        <result property="minValue" column="min_value"/>
+        <result property="maxValue" column="max_value"/>
+    </resultMap>
+
+</mapper>

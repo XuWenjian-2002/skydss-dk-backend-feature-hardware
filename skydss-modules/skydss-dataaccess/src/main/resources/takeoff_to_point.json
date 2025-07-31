@@ -1,0 +1,22 @@
+{
+  "targetLongitude": 12.32,
+  "targetLatitude": 12.23,
+  "targetHeight": 100,
+  "securityTakeoffHeight": 100,
+  "rthAltitude": 100,
+  "rcLostAction": 2,
+  "exitWaylineWhenRcLost": 1,
+  "maxSpeed": 12
+},
+
+/*thing/product/DJIDock2test/services_reply*/
+
+{
+  "bid": "a7a828e3-872a-473e-bab4-d94ce473363e",
+  "data": {
+    "result": 0
+  },
+  "tid": "2653ba7e-3d34-4b05-8c09-29280da6278c",
+  "timestamp": 1726145691929,
+  "method": "takeoff_to_point"
+}

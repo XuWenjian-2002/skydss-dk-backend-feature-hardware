@@ -1,0 +1,7 @@
+- SkydssGatewayApplication （网关模块 必须）
+- SkydssAuthApplication （认证模块 必须）
+- SkydssSystemApplication （系统模块 必须）
+- SkydssMonitorApplication （监控中心 可选）
+- SkydssGenApplication （代码生成 可选）
+- SkydssJobApplication （定时任务 可选）
+- SkydssFileApplication （文件服务 可选）

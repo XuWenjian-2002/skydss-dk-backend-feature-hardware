@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.TaskAirlinePointMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.TaskAirlinePointEntity" id="taskAirlinePointMap">
+        <result property="id" column="id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="airlineId" column="airline_id"/>
+        <result property="sequence" column="sequence"/>
+        <result property="speed" column="speed"/>
+        <result property="actions" column="actions"/>
+    </resultMap>
+
+</mapper>

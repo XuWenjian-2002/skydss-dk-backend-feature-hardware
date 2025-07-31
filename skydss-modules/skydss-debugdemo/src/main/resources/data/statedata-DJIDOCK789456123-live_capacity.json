@@ -1,0 +1,71 @@
+{
+  "live_capacity": {
+    "available_video_number": 3,
+    "coexist_video_number_max": 3,
+    "device_list": [
+      {
+        "sn": "DJIDOCK789456123",
+        "available_video_number": 1,
+        "coexist_video_number_max": 1,
+        "camera_list": [
+          {
+            "camera_index": "165-0-7",
+            "available_video_number": 1,
+            "coexist_video_number_max": 1,
+            "video_list": [
+              {
+                "video_index": "normal-0",
+                "video_type": "normal",
+                "switchable_video_types": [
+                  "normal"
+                ]
+              }
+            ],
+            "availabe_camera_positions": [
+              0,
+              1
+            ],
+            "camera_position": 0
+          }
+        ]
+      },
+      {
+        "sn": "DJIDRONE789456123",
+        "available_video_number": 2,
+        "coexist_video_number_max": 2,
+        "camera_list": [
+          {
+            "camera_index": "176-0-0",
+            "available_video_number": 1,
+            "coexist_video_number_max": 1,
+            "video_list": [
+              {
+                "video_index": "normal-0",
+                "video_type": "normal",
+                "switchable_video_types": [
+                  "normal"
+                ]
+              }
+            ]
+          },
+          {
+            "camera_index": "80-0-0",
+            "available_video_number": 1,
+            "coexist_video_number_max": 1,
+            "video_list": [
+              {
+                "video_index": "normal-0",
+                "video_type": "wide",
+                "switchable_video_types": [
+                  "normal",
+                  "wide",
+                  "zoom"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

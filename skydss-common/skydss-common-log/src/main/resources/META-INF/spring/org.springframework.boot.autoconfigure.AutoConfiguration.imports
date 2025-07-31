@@ -1,0 +1,2 @@
+com.skydss.common.log.service.AsyncLogService
+com.skydss.common.log.aspect.LogAspect

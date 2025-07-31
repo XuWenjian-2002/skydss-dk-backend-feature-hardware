@@ -1,0 +1,5 @@
+com.skydss.common.security.config.WebMvcConfig
+com.skydss.common.security.service.TokenService
+com.skydss.common.security.aspect.PreAuthorizeAspect
+com.skydss.common.security.aspect.InnerAuthAspect
+com.skydss.common.security.handler.GlobalExceptionHandler

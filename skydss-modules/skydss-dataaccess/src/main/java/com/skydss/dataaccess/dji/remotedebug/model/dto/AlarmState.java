@@ -1,0 +1,21 @@
+package com.skydss.dataaccess.dji.remotedebug.model.dto;
+
+import com.dji.sdk.cloudapi.device.SwitchActionEnum;
+import com.skydss.dataaccess.dji.control.service.impl.RemoteDebugHandler;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+/**
+ * @version 1.3
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AlarmState extends RemoteDebugHandler {
+
+    private SwitchActionEnum action;
+
+}

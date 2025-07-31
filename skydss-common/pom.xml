@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.skydss</groupId>
+        <artifactId>skydss</artifactId>
+        <version>3.6.4</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>skydss-common-log</module>
+        <module>skydss-common-core</module>
+        <module>skydss-common-redis</module>
+        <module>skydss-common-seata</module>
+        <module>skydss-common-swagger</module>
+        <module>skydss-common-security</module>
+        <module>skydss-common-sensitive</module>
+        <module>skydss-common-datascope</module>
+        <module>skydss-common-datasource</module>
+        <module>skydss-common-adapter</module>
+    </modules>
+
+    <artifactId>skydss-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        skydss-common通用模块
+    </description>
+
+</project>

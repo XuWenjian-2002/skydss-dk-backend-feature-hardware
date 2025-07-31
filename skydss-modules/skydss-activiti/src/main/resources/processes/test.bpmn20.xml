@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="test" name="审批单" isExecutable="true">
+    <userTask id="sid-91f38edb-431a-4215-bedb-d19620ecbe29" name="管理员审批" activiti:assignee="${supervisor}">
+      <extensionElements>
+        <activiti:executionListener class="com.skydss.module.skydssactiviti.listener.DynamicAssigneeListener" event="take"/>
+      </extensionElements>
+    </userTask>
+    <endEvent id="sid-19c6e01c-1cb5-4f1c-9eda-c0e58315f31a" name="结束"/>
+    <sequenceFlow id="sid-61e6188a-72d9-4daa-b513-abd990cf2535" sourceRef="sid-91f38edb-431a-4215-bedb-d19620ecbe29" targetRef="sid-19c6e01c-1cb5-4f1c-9eda-c0e58315f31a"/>
+    <userTask id="sid-a164ab29-64f1-47c7-9f97-081c931d8b76" name="创建审批" activiti:assignee="${applicant}">
+      <extensionElements>
+        <activiti:executionListener class="com.skydss.module.skydssactiviti.listener.DynamicAssigneeListener"/>
+      </extensionElements>
+    </userTask>
+    <startEvent id="sid-e97e5cb8-d1df-47ff-811d-ebc778c3c96b" name="开始"/>
+    <sequenceFlow id="sid-a4d1f22f-081a-4cf3-8b5b-1effe1d2054c" sourceRef="sid-e97e5cb8-d1df-47ff-811d-ebc778c3c96b" targetRef="sid-a164ab29-64f1-47c7-9f97-081c931d8b76"/>
+    <sequenceFlow id="sid-fc07a3d7-2ac9-43ac-825d-65973448d9bc" sourceRef="sid-a164ab29-64f1-47c7-9f97-081c931d8b76" targetRef="sid-91f38edb-431a-4215-bedb-d19620ecbe29"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_test">
+    <bpmndi:BPMNPlane bpmnElement="test" id="BPMNPlane_test">
+      <bpmndi:BPMNShape id="shape-882c2a32-e369-49fd-9c5c-d5eec9e260fe" bpmnElement="sid-91f38edb-431a-4215-bedb-d19620ecbe29">
+        <omgdc:Bounds x="-105.0" y="-40.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-0f9f3a13-0c91-43a3-8e65-19eb9e5f7677" bpmnElement="sid-19c6e01c-1cb5-4f1c-9eda-c0e58315f31a">
+        <omgdc:Bounds x="-70.0" y="80.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-b063396b-fd03-448e-ae89-9f7adebdfc01" bpmnElement="sid-61e6188a-72d9-4daa-b513-abd990cf2535">
+        <omgdi:waypoint x="-55.0" y="40.0"/>
+        <omgdi:waypoint x="-55.0" y="80.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-9f869621-fe11-4636-96f7-8c5796c81e71" bpmnElement="sid-a164ab29-64f1-47c7-9f97-081c931d8b76">
+        <omgdc:Bounds x="-105.0" y="-145.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-72fa7d67-2c95-4f96-a48d-54206010e002" bpmnElement="sid-e97e5cb8-d1df-47ff-811d-ebc778c3c96b">
+        <omgdc:Bounds x="-70.0" y="-215.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-ea354aea-7e5f-4600-aa9d-e233c0d687a2" bpmnElement="sid-a4d1f22f-081a-4cf3-8b5b-1effe1d2054c">
+        <omgdi:waypoint x="-55.0" y="-185.0"/>
+        <omgdi:waypoint x="-55.0" y="-145.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-a103096b-98b3-46d0-b337-adf851bb8645" bpmnElement="sid-fc07a3d7-2ac9-43ac-825d-65973448d9bc">
+        <omgdi:waypoint x="-55.0" y="-65.0"/>
+        <omgdi:waypoint x="-55.0" y="-40.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

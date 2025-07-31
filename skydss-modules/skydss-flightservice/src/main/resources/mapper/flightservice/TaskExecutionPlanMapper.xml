@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.TaskExecutionPlanMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.TaskExecutionPlanEntity" id="taskExecutionPlanMap">
+        <result property="id" column="id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="planExecTime" column="plan_exec_time"/>
+        <result property="estimateExecDuration" column="estimate_exec_duration"/>
+        <result property="status" column="status"/>
+        <result property="actualExecTime" column="actual_exec_time"/>
+        <result property="actualEndTime" column="actual_end_time"/>
+        <result property="nonExecReason" column="non_exec_reason"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <select id="selectByDroneId" resultMap="taskExecutionPlanMap">
+        SELECT
+            ep.*
+        FROM
+            dss_task_execution_plan tep
+                JOIN
+            dss_flight_service_task task ON tep.task_id = task.id
+        WHERE
+            task.drone_id = #{droneId}
+            AND tep.status != 0
+        ORDER BY
+            tep.plan_exec_time DESC
+    </select>
+
+</mapper>

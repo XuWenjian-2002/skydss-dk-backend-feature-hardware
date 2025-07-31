@@ -1,0 +1,34 @@
+package com.skydss.dataaccess.dji.log.model.dto;
+
+import com.dji.sdk.cloudapi.log.LogFileIndex;
+import com.dji.sdk.cloudapi.log.LogModuleEnum;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+/**
+ * @version 1.2
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class LogsFileUploadDTO {
+
+    private String deviceSn;
+
+    private List<LogFileIndex> list;
+
+    @JsonProperty("module")
+    private LogModuleEnum deviceModelDomain;
+
+    private String objectKey;
+
+    private Integer result;
+
+    private String fileId;
+}

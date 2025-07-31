@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.hardware.mapper.BindingRelationMapper">
+
+    <resultMap type="com.skydss.hardware.domain.entity.BindingRelationEntity" id="bindingRelationMap">
+        <result property="id" column="id"/>
+        <result property="droneId" column="drone_id"/>
+        <result property="beBoundDeviceId" column="be_bound_device_id"/>
+        <result property="deviceType" column="device_type"/>
+        <result property="status" column="status"/>
+        <result property="bindingTime" column="binding_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="unbindingTime" column="unbinding_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+
+    <!-- DroneWithBindDeviceVo 整体映射 -->
+    <resultMap id="DroneWithBindDeviceVoResultMap" type="com.skydss.hardware.domain.vo.DroneWithBindDeviceVo">
+        <result property="droneId" column="drone_id"/>
+        <result property="sn" column="drone_sn"/>
+        <result property="name" column="drone_name"/>
+
+        <!-- BOX -->
+        <association property="beBoundControlBox" javaType="com.skydss.hardware.domain.vo.BeBoundDeviceVo"
+                     columnPrefix="control_box_">
+            <id property="id" column="id"/>
+            <result property="beBoundDeviceId" column="be_bound_device_id"/>
+            <result property="deviceType" column="device_type"/>
+            <result property="sn" column="sn"/>
+            <result property="name" column="name"/>
+            <result property="brand" column="brand"/>
+            <result property="model" column="model"/>
+            <result property="bindingTime" column="binding_time"/>
+        </association>
+
+        <!-- DOCK -->
+        <association property="beBoundDock" javaType="com.skydss.hardware.domain.vo.BeBoundDeviceVo"
+                     columnPrefix="dock_">
+            <id property="id" column="id"/>
+            <result property="beBoundDeviceId" column="be_bound_device_id"/>
+            <result property="deviceType" column="device_type"/>
+            <result property="sn" column="sn"/>
+            <result property="name" column="name"/>
+            <result property="brand" column="brand"/>
+            <result property="model" column="model"/>
+            <result property="bindingTime" column="binding_time"/>
+        </association>
+
+        <!-- Payload -->
+        <collection property="beBoundPayloadList" ofType="com.skydss.hardware.domain.vo.BeBoundDeviceVo"
+                    columnPrefix="payload_">
+            <id property="id" column="id"/>
+            <result property="beBoundDeviceId" column="be_bound_device_id"/>
+            <result property="deviceType" column="device_type"/>
+            <result property="sn" column="sn"/>
+            <result property="name" column="name"/>
+            <result property="brand" column="brand"/>
+            <result property="model" column="model"/>
+            <result property="bindingTime" column="binding_time"/>
+        </collection>
+    </resultMap>
+
+    <select id="listDroneWithBindDevices" resultMap="DroneWithBindDeviceVoResultMap">
+        SELECT
+        d.id AS drone_id,
+        d.sn AS drone_sn,
+        d.name AS drone_name,
+
+        cbbr.id AS control_box_id,
+        cbbr.be_bound_device_id AS control_box_be_bound_device_id,
+        cbbr.device_type AS control_box_device_type,
+        cbbr.binding_time AS control_box_binding_time,
+        cbox.sn AS control_box_sn,
+        cbox.name AS control_box_name,
+        cbox.brand AS control_box_brand,
+        cbox.model AS control_box_model,
+
+        dbr.id AS dock_id,
+        dbr.be_bound_device_id AS dock_be_bound_device_id,
+        dbr.device_type AS dock_device_type,
+        dbr.binding_time AS dock_binding_time,
+        dock.sn AS dock_sn,
+        dock.name AS dock_name,
+        dock.brand AS dock_brand,
+        dock.model AS dock_model,
+
+        pbr.id AS payload_id,
+        pbr.be_bound_device_id AS payload_be_bound_device_id,
+        pbr.device_type AS payload_device_type,
+        pbr.binding_time AS payload_binding_time,
+        p.sn AS payload_sn,
+        p.name AS payload_name,
+        p.brand AS payload_brand,
+        p.model AS payload_model
+
+        FROM dss_drone d
+        LEFT JOIN dss_binding_relation cbbr ON cbbr.drone_id = d.id AND cbbr.device_type = 'BOX' AND cbbr.status = '1'
+        LEFT JOIN dss_control_box cbox ON cbbr.be_bound_device_id = cbox.id
+
+        LEFT JOIN dss_binding_relation dbr ON dbr.drone_id = d.id AND dbr.device_type = 'DOCK' AND dbr.status = '1'
+        LEFT JOIN dss_dock dock ON dbr.be_bound_device_id = dock.id
+
+        LEFT JOIN dss_binding_relation pbr ON pbr.drone_id = d.id AND pbr.device_type = 'PAYLOAD' AND pbr.status = '1'
+        LEFT JOIN dss_payload p ON pbr.be_bound_device_id = p.id
+
+        <where>
+            d.status = '1'
+            <if test="droneId != null">
+                AND d.id = #{droneId}
+            </if>
+        </where>
+    </select>
+
+    <select id="listUnboundDocks" resultType="com.skydss.hardware.domain.entity.DockEntity">
+        SELECT d.*
+        FROM dss_dock d
+                 LEFT JOIN dss_binding_relation br ON d.id = br.be_bound_device_id AND br.device_type = 'DOCK' AND br.status = '1'
+        WHERE br.id IS NULL
+    </select>
+
+    <select id="listUnboundControlBoxes" resultType="com.skydss.hardware.domain.entity.ControlBoxEntity">
+        SELECT c.*
+        FROM dss_control_box c
+                 LEFT JOIN dss_binding_relation br ON c.id = br.be_bound_device_id AND br.device_type = 'BOX' AND br.status = '1'
+        WHERE br.id IS NULL
+    </select>
+
+    <select id="listUnboundPayloads" resultType="com.skydss.hardware.domain.entity.PayloadEntity">
+        SELECT p.*
+        FROM dss_payload p
+                 LEFT JOIN dss_binding_relation br ON p.id = br.be_bound_device_id AND br.device_type = 'PAYLOAD' AND br.status = '1'
+        WHERE br.id IS NULL
+    </select>
+
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.FlightServiceTaskMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.FlightServiceTaskEntity" id="flightServiceTaskMap">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="taskModule" column="task_module"/>
+        <result property="tempId" column="temp_id"/>
+        <result property="airlineId" column="airline_id"/>
+        <result property="droneId" column="drone_id"/>
+        <result property="frequencyType" column="frequency_type"/>
+        <result property="weekDays" column="week_days"/>
+        <result property="timePoints" column="time_points"/>
+        <result property="supervisorId" column="supervisor_id"/>
+        <result property="approveStatus" column="approve_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+
+</mapper>
