@@ -1,0 +1,29 @@
+# Tomcat
+server:
+  port: 9305
+
+spring:
+  application:
+    # 应用名称
+    name: skydss-activiti
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        namespace: 223339f4-116c-4db5-bda2-2701b5a0ceff
+        # 服务注册地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+      config:
+
+        # 配置中心地址
+        namespace: eebaa479-0254-48b7-903b-22eafa9474c6
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

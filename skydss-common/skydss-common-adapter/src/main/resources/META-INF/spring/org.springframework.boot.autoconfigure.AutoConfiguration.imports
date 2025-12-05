@@ -1,0 +1,3 @@
+com.skydss.common.adapter.writer.TdengineWriter
+com.skydss.common.adapter.sender.KafkaSender
+com.skydss.common.adapter.DataAdapter

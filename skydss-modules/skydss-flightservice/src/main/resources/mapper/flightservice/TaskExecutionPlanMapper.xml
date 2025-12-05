@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.TaskExecutionPlanMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.TaskExecutionPlanEntity" id="taskExecutionPlanMap">
+        <result property="id" column="id"/>
+        <result property="flightServiceTaskId" column="flight_service_task_id"/>
+        <result property="planExecTime" column="plan_exec_time"/>
+        <result property="estimateExecDuration" column="estimate_exec_duration"/>
+        <result property="status" column="status"/>
+        <result property="actualExecTime" column="actual_exec_time"/>
+        <result property="actualEndTime" column="actual_end_time"/>
+        <result property="nonExecReason" column="non_exec_reason"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="droneId" column="drone_id"/>
+    </resultMap>
+
+    <resultMap type="com.skydss.flightservice.domain.vo.TaskExecutionPlanVO" id="TaskExecutionPlanVOMap">
+        <!-- TaskExecutionPlanEntity 的关键字段 -->
+        <result property="id" column="tep_id"/>
+        <result property="planExecTime" column="tep_plan_exec_time"/>
+        <result property="estimateExecDuration" column="tep_estimate_exec_duration"/>
+        <result property="estimateEndTime" column="tep_estimate_end_time"/>
+        <result property="status" column="tep_status"/>
+        <result property="actualExecTime" column="tep_actual_exec_time"/>
+        <result property="actualEndTime" column="tep_actual_end_time"/>
+        <result property="nonExecReason" column="tep_non_exec_reason"/>
+        <!-- FlightServiceTaskEntity 的关键字段 -->
+        <result property="flightServiceTaskId" column="fst_id"/>
+        <result property="flightServiceTaskName" column="fst_name"/>
+        <result property="taskModule" column="fst_task_module"/>
+        <result property="tempId" column="fst_temp_id"/>
+        <result property="airlineId" column="fst_airline_id"/>
+        <result property="airlineName" column="al_name"/>
+        <result property="airlineDistance" column="al_distance"/>
+        <result property="droneId" column="fst_drone_id"/>
+        <result property="droneName" column="dr_name"/>
+        <result property="approveStatus" column="fst_approve_status"/>
+    </resultMap>
+
+    <resultMap type="com.skydss.flightservice.domain.vo.TaskExecutionDetailVO" id="TaskExecutionDetailVOMap">
+        <!-- TaskExecutionPlanEntity 的关键字段 -->
+        <result property="id" column="tep_id"/>
+        <result property="planExecTime" column="tep_plan_exec_time"/>
+        <result property="estimateExecDuration" column="tep_estimate_exec_duration"/>
+        <result property="estimateEndTime" column="tep_estimate_end_time"/>
+        <result property="status" column="tep_status"/>
+        <result property="actualExecTime" column="tep_actual_exec_time"/>
+        <result property="actualEndTime" column="tep_actual_end_time"/>
+        <result property="nonExecReason" column="tep_non_exec_reason"/>
+        <!-- FlightServiceTaskEntity 的关键字段 -->
+        <result property="flightServiceTaskId" column="fst_id"/>
+        <result property="flightServiceTaskName" column="fst_name"/>
+        <result property="taskModule" column="fst_task_module"/>
+        <result property="tempId" column="fst_temp_id"/>
+        <result property="controlBoxSn" column="cb_sn"/>
+        <association property="airline" javaType="com.skydss.flightservice.domain.vo.AirlineVO">
+            <result property="id" column="al_id"/>
+            <result property="name" column="al_name"/>
+            <result property="heightMode" column="al_height_mode"/>
+            <result property="metadataStr" column="al_metadata"/>
+            <result property="height" column="al_height"/>
+            <result property="distance" column="al_distance"/>
+        </association>
+        <association property="drone" javaType="com.skydss.flightservice.domain.vo.DroneVO">
+            <result property="id" column="dr_id"/>
+            <result property="brand" column="dr_brand"/>
+            <result property="model" column="dr_model"/>
+            <result property="sn" column="dr_sn"/>
+            <result property="name" column="dr_name"/>
+        </association>
+    </resultMap>
+
+    <resultMap type="com.skydss.flightservice.domain.dto.TaskExecutionPlanDTO" id="TaskExecutionPlanDTOMap">
+        <result property="id" column="tep_id"/>
+        <result property="planExecTime" column="tep_plan_exec_time"/>
+        <result property="flightServiceTaskId" column="fst_id"/>
+        <result property="flightServiceTaskName" column="fst_name"/>
+        <result property="airlineId" column="fst_airline_id"/>
+        <result property="airlineName" column="al_name"/>
+        <result property="airlineMetadata" column="al_metadata"/>
+        <result property="droneId" column="fst_drone_id"/>
+        <result property="droneName" column="dr_name"/>
+        <result property="controlBoxSn" column="cb_sn"/>
+        <result property="lng" column="dock_lng"/>
+        <result property="lat" column="dock_lat"/>
+        <result property="height" column="dock_height"/>
+        <collection property="taskAirlinePoints" ofType="com.skydss.flightservice.domain.entity.TaskAirlinePointEntity">
+            <result property="id" column="tap_id"/>
+            <result property="flightServiceTaskId" column="tap_flight_service_task_id"/>
+            <result property="airlineId" column="tap_airline_id"/>
+            <result property="sequence" column="tap_sequence"/>
+            <result property="speed" column="tap_speed"/>
+            <result property="actions" column="tap_actions"/>
+        </collection>
+    </resultMap>
+
+    <sql id="taskExecutionPlanVOFields">
+        tep.id AS tep_id,
+        tep.plan_exec_time AS tep_plan_exec_time,
+        tep.estimate_exec_duration AS tep_estimate_exec_duration,
+        tep.plan_exec_time + make_interval(mins => tep.estimate_exec_duration) AS tep_estimate_end_time,
+        tep.status AS tep_status,
+        tep.actual_exec_time AS tep_actual_exec_time,
+        tep.actual_end_time AS tep_actual_end_time,
+        tep.non_exec_reason AS tep_non_exec_reason,
+        fst.id AS fst_id,
+        fst.name AS fst_name,
+        fst.task_module AS fst_task_module,
+        fst.temp_id AS fst_temp_id,
+        fst.airline_id AS fst_airline_id,
+        al.name AS al_name,
+        al.distance AS al_distance,
+        fst.drone_id AS fst_drone_id,
+        dr.name AS dr_name,
+        fst.approve_status AS fst_approve_status
+    </sql>
+
+    <select id="selectTaskExecutionPlanByDroneId" resultMap="taskExecutionPlanMap">
+        SELECT
+            tep.*
+        FROM
+            dss_task_execution_plan tep
+                JOIN
+            dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        WHERE
+            fst.drone_id = #{droneId}
+            AND tep.status = 0
+        ORDER BY
+            tep.plan_exec_time DESC
+    </select>
+
+    <select id="selectAllDronesAndTaskExecutionPlans" resultMap="taskExecutionPlanMap">
+        SELECT
+            tep.*, fst.drone_id
+        FROM
+            dss_task_execution_plan tep
+                JOIN
+            dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        WHERE
+            tep.status = 0 AND tep.status = 2
+        ORDER BY
+            fst.drone_id, tep.plan_exec_time DESC
+    </select>
+
+    <select id="selectTaskExecutionPlans" resultMap="TaskExecutionPlanVOMap">
+        SELECT <include refid="taskExecutionPlanVOFields"/>
+        FROM
+        dss_task_execution_plan tep
+        JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        JOIN dss_airline al ON fst.airline_id = al.id
+        JOIN dss_drone dr ON fst.drone_id = dr.id
+        <where>
+            <if test="form.planExecTimeStart != null">
+                AND tep.plan_exec_time &gt;= #{form.planExecTimeStart}
+            </if>
+            <if test="form.planExecTimeEnd != null">
+                AND tep.plan_exec_time &lt;= #{form.planExecTimeEnd}
+            </if>
+            <if test="form.status != null">
+                AND tep.status = #{form.status}
+            </if>
+            <if test="form.name != null and form.name != ''">
+                AND fst.name LIKE CONCAT('%', #{form.name}, '%')
+            </if>
+        </where>
+        ORDER BY
+        tep.plan_exec_time DESC
+    </select>
+
+    <select id="selectTaskExecutionPlansPage" resultMap="TaskExecutionPlanVOMap">
+        SELECT <include refid="taskExecutionPlanVOFields"/>
+        FROM
+        dss_task_execution_plan tep
+        LEFT JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        LEFT JOIN dss_airline al ON fst.airline_id = al.id
+        LEFT JOIN dss_drone dr ON fst.drone_id = dr.id
+        <where>
+            <if test="form.planExecTimeStart != null">
+                AND tep.plan_exec_time &gt;= #{form.planExecTimeStart}
+            </if>
+            <if test="form.planExecTimeEnd != null">
+                AND tep.plan_exec_time &lt;= #{form.planExecTimeEnd}
+            </if>
+            <if test="form.status != null">
+                AND tep.status = #{form.status}
+            </if>
+            <if test="form.name != null and form.name != ''">
+                AND fst.name LIKE CONCAT('%', #{form.name}, '%')
+            </if>
+        </where>
+        ORDER BY
+        tep.plan_exec_time ASC
+    </select>
+
+    <select id="selectTaskExecutionPlansByBoxSn" resultMap="TaskExecutionPlanVOMap">
+        SELECT <include refid="taskExecutionPlanVOFields"/>
+        FROM
+        dss_task_execution_plan tep
+        LEFT JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        LEFT JOIN dss_airline al ON fst.airline_id = al.id
+        LEFT JOIN dss_drone dr ON fst.drone_id = dr.id
+        LEFT JOIN dss_binding_relation br ON br.drone_id = dr.id AND br.device_type = 'BOX'
+        LEFT JOIN dss_control_box cb ON br.be_bound_device_id = cb.id
+        <where>
+            AND (tep.status = 1 OR tep.status = 2)
+            <if test="boxSn != null">
+                AND cb.sn = #{boxSn}
+            </if>
+            AND tep.plan_exec_time &gt;= CURRENT_TIMESTAMP - INTERVAL '2 hours'
+            AND tep.plan_exec_time &lt;= CURRENT_TIMESTAMP + INTERVAL '2 hours'
+        </where>
+        ORDER BY
+        tep.plan_exec_time ASC
+    </select>
+
+    <select id="selectInspectionTasksPage" resultMap="TaskExecutionPlanVOMap">
+        SELECT <include refid="taskExecutionPlanVOFields"/>
+        FROM
+        dss_task_execution_plan tep
+        JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        JOIN dss_airline al ON fst.airline_id = al.id
+        JOIN dss_drone dr ON fst.drone_id = dr.id
+        <where>
+            <if test="form.planExecTimeStart != null">
+                AND tep.plan_exec_time &gt;= #{form.planExecTimeStart}
+            </if>
+            <if test="form.planExecTimeEnd == null">
+                AND tep.plan_exec_time &lt;= NOW()
+            </if>
+            <if test="form.planExecTimeEnd != null">
+                AND tep.plan_exec_time &lt;= #{form.planExecTimeEnd}
+            </if>
+            <if test="form.status == 0">
+                AND tep.status = 2
+            </if>
+            <if test="form.status == 1">
+                AND tep.status = -1 or tep.status = 4
+            </if>
+            <if test="form.status == null">
+                AND tep.status = 2 or tep.status = -1 or tep.status = 4
+            </if>
+            <if test="form.flightServiceTaskName != null and form.flightServiceTaskName != ''">
+                AND fst.name LIKE CONCAT('%', #{form.flightServiceTaskName}, '%')
+            </if>
+        </where>
+        ORDER BY
+        tep.plan_exec_time DESC
+    </select>
+
+    <select id="selectTaskExecutionDetailById" resultMap="TaskExecutionDetailVOMap">
+        SELECT
+        tep.id AS tep_id,
+        tep.plan_exec_time AS tep_plan_exec_time,
+        tep.estimate_exec_duration AS tep_estimate_exec_duration,
+        tep.plan_exec_time + make_interval(mins => tep.estimate_exec_duration) AS tep_estimate_end_time,
+        tep.status AS tep_status,
+        tep.actual_exec_time AS tep_actual_exec_time,
+        tep.actual_end_time AS tep_actual_end_time,
+        tep.non_exec_reason AS tep_non_exec_reason,
+        fst.id AS fst_id,
+        fst.name AS fst_name,
+        fst.task_module AS fst_task_module,
+        fst.temp_id AS fst_temp_id,
+        al.id AS al_id,
+        al.name AS al_name,
+        al.height_mode AS al_height_mode,
+        al.metadata AS al_metadata,
+        al.height AS al_height,
+        al.distance AS al_distance,
+        dr.id AS dr_id,
+        dr.brand AS dr_brand,
+        dr.model AS dr_model,
+        dr.sn AS dr_sn,
+        dr.name AS dr_name,
+        cb.sn AS cb_sn
+        FROM dss_task_execution_plan tep
+        JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        JOIN dss_airline al ON fst.airline_id = al.id
+        JOIN dss_drone dr ON fst.drone_id = dr.id
+        LEFT JOIN dss_binding_relation br ON br.drone_id = dr.id AND br.device_type = 'BOX' AND br.status = '1'
+        LEFT JOIN dss_control_box cb ON br.be_bound_device_id = cb.id
+        WHERE
+        tep.id = #{id}
+    </select>
+
+    <resultMap type="com.skydss.flightservice.domain.vo.ExecutingTaskDetailVO" id="ExecutingTaskDetailVOMap">
+        <!-- TaskExecutionPlanEntity 的关键字段 -->
+        <result property="taskId" column="tep_id"/>
+        <result property="planExecTime" column="tep_plan_exec_time"/>
+        <result property="estimateExecDuration" column="tep_estimate_exec_duration"/>
+        <result property="estimateEndTime" column="tep_estimate_end_time"/>
+        <result property="status" column="tep_status"/>
+        <result property="actualExecTime" column="tep_actual_exec_time"/>
+        <result property="actualEndTime" column="tep_actual_end_time"/>
+        <!-- FlightServiceTaskEntity 的关键字段 -->
+        <result property="flightServiceTaskName" column="fst_name"/>
+        <result property="taskModule" column="fst_task_module"/>
+        <association property="drone" javaType="com.skydss.flightservice.domain.vo.DroneVO">
+            <result property="id" column="dr_id"/>
+            <result property="brand" column="dr_brand"/>
+            <result property="model" column="dr_model"/>
+            <result property="sn" column="dr_sn"/>
+            <result property="name" column="dr_name"/>
+            <result property="status" column="dr_status"/>
+        </association>
+    </resultMap>
+
+    <select id="selectExecutingTaskDetailByDroneSn" resultMap="ExecutingTaskDetailVOMap">
+        SELECT
+            tep.id AS tep_id,
+            tep.plan_exec_time AS tep_plan_exec_time,
+            tep.estimate_exec_duration AS tep_estimate_exec_duration,
+            tep.plan_exec_time + make_interval(mins => tep.estimate_exec_duration) AS tep_estimate_end_time,
+            tep.status AS tep_status,
+            tep.actual_exec_time AS tep_actual_exec_time,
+            tep.actual_end_time AS tep_actual_end_time,
+            fst.name AS fst_name,
+            fst.task_module AS fst_task_module,
+            dr.id AS dr_id,
+            dr.brand AS dr_brand,
+            dr.model AS dr_model,
+            dr.sn AS dr_sn,
+            dr.name AS dr_name,
+            dr.status AS dr_status
+        FROM dss_task_execution_plan tep
+        JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        JOIN dss_drone dr ON fst.drone_id = dr.id
+        WHERE
+            dr.sn = #{droneSn}
+            AND tep.status = 2
+        ORDER BY
+            tep.plan_exec_time DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectTaskExecutionPlanDTO" resultMap="TaskExecutionPlanDTOMap">
+        SELECT
+        tep.id AS tep_id,
+        tep.plan_exec_time AS tep_plan_exec_time,
+        fst.id AS fst_id,
+        fst.name AS fst_name,
+        fst.airline_id AS fst_airline_id,
+        al.name AS al_name,
+        al.metadata AS al_metadata,
+        fst.drone_id AS fst_drone_id,
+        dr.name AS dr_name,
+        cb.sn AS cb_sn,
+        dock.lng AS dock_lng,
+        dock.lat AS dock_lat,
+        dock.height AS dock_height,
+        tap.id AS tap_id,
+        tap.flight_service_task_id AS tap_flight_service_task_id,
+        tap.airline_id AS tap_airline_id,
+        tap.sequence AS tap_sequence,
+        tap.speed AS tap_speed,
+        tap.actions AS tap_actions
+        FROM
+        dss_task_execution_plan tep
+        LEFT JOIN dss_flight_service_task fst ON tep.flight_service_task_id = fst.id
+        LEFT JOIN dss_airline al ON fst.airline_id = al.id
+        LEFT JOIN dss_drone dr ON fst.drone_id = dr.id
+        LEFT JOIN dss_binding_relation brb ON fst.drone_id = brb.drone_id AND brb.device_type = 'BOX' AND brb.status = '1'
+        LEFT JOIN dss_binding_relation brd ON fst.drone_id = brd.drone_id AND brd.device_type = 'DOCK' AND brd.status = '1'
+        LEFT JOIN dss_control_box cb ON brb.be_bound_device_id = cb.id
+        LEFT JOIN dss_dock dock ON brd.be_bound_device_id = dock.id
+        LEFT JOIN dss_task_airline_point tap ON fst.id = tap.flight_service_task_id
+        <where>
+            tep.status = 1
+            <if test="localDate != null">
+                AND DATE(tep.plan_exec_time) = #{localDate}
+            </if>
+            <if test="flightServiceTaskId != null">
+                AND fst.id = #{flightServiceTaskId}
+            </if>
+        </where>
+        ORDER BY
+        tep.plan_exec_time ASC
+    </select>
+
+</mapper>

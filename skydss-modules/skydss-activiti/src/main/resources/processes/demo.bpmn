@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:tns="http://www.activiti.org/processdef" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expressionLanguage="http://www.w3.org/1999/XPath" id="m1725868917394" name="" targetNamespace="http://www.activiti.org/processdef" typeLanguage="http://www.w3.org/2001/XMLSchema">
+  <process id="demo" isClosed="false" isExecutable="true" name="demo" processType="None">
+    <startEvent id="sid-0fc1087f-020a-48bf-b2cc-3c9f02f7140c"/>
+    <userTask activiti:candidateGroups="activitiTeam" activiti:exclusive="true" id="sid-53b8301c-dbe2-4089-981e-0bb823cfa498" name="User Task"/>
+    <endEvent id="sid-a89600b3-a3b4-4109-ac66-0f5952ab7909"/>
+    <sequenceFlow id="sid-d22a7a76-078e-4fda-9ecd-dc0b9d13e42d" sourceRef="sid-0fc1087f-020a-48bf-b2cc-3c9f02f7140c" targetRef="sid-53b8301c-dbe2-4089-981e-0bb823cfa498"/>
+    <sequenceFlow id="sid-74f47f29-02c0-4aca-a1df-b090e72d6aec" sourceRef="sid-53b8301c-dbe2-4089-981e-0bb823cfa498" targetRef="sid-a89600b3-a3b4-4109-ac66-0f5952ab7909"/>
+  </process>
+  <bpmndi:BPMNDiagram documentation="background=#2B2D30;count=1;horizontalcount=1;orientation=0;width=842.4;height=1195.2;imageableWidth=832.4;imageableHeight=1185.2;imageableX=5.0;imageableY=5.0" id="Diagram-_1" name="New Diagram">
+    <bpmndi:BPMNPlane bpmnElement="demo">
+      <bpmndi:BPMNShape bpmnElement="sid-0fc1087f-020a-48bf-b2cc-3c9f02f7140c" id="Shape-sid-0fc1087f-020a-48bf-b2cc-3c9f02f7140c">
+        <omgdc:Bounds height="32.0" width="32.0" x="195.0" y="-5.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="32.0" width="32.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-53b8301c-dbe2-4089-981e-0bb823cfa498" id="Shape-sid-53b8301c-dbe2-4089-981e-0bb823cfa498">
+        <omgdc:Bounds height="80.0" width="100.0" x="180.0" y="65.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="80.0" width="100.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-a89600b3-a3b4-4109-ac66-0f5952ab7909" id="Shape-sid-a89600b3-a3b4-4109-ac66-0f5952ab7909">
+        <omgdc:Bounds height="32.0" width="32.0" x="195.0" y="175.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="32.0" width="32.0" x="0.0" y="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-d22a7a76-078e-4fda-9ecd-dc0b9d13e42d" id="BPMNEdge_sid-d22a7a76-078e-4fda-9ecd-dc0b9d13e42d" sourceElement="sid-0fc1087f-020a-48bf-b2cc-3c9f02f7140c" targetElement="sid-53b8301c-dbe2-4089-981e-0bb823cfa498">
+        <omgdi:waypoint x="211.0" y="26.992185591719476"/>
+        <omgdi:waypoint x="211.0" y="65.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="-1.0" width="-1.0" x="-1.0" y="-1.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-74f47f29-02c0-4aca-a1df-b090e72d6aec" id="BPMNEdge_sid-74f47f29-02c0-4aca-a1df-b090e72d6aec" sourceElement="sid-53b8301c-dbe2-4089-981e-0bb823cfa498" targetElement="sid-a89600b3-a3b4-4109-ac66-0f5952ab7909">
+        <omgdi:waypoint x="211.0" y="145.0"/>
+        <omgdi:waypoint x="211.0" y="175.00781440828052"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="-1.0" width="-1.0" x="-1.0" y="-1.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

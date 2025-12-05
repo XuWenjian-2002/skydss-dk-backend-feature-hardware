@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.media.mapper.MediaFileMapper">
+    <resultMap type="com.skydss.media.domain.entity.MediaFileEntity" id="mediaFileMap">
+        <result property="id" column="id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="filename" column="filename"/>
+        <result property="folderFlag" column="folder_flag"/>
+        <result property="fileType" column="file_type"/>
+        <result property="storagePath" column="storage_path"/>
+        <result property="fileSize" column="file_size"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="shootDevice" column="shoot_device"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+        <result property="shootTime" column="shoot_time"/>
+        <result property="taskId" column="task_id"/>
+        <result property="videoStart" column="video_start"/>
+        <result property="videoEnd" column="video_end"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+</mapper>

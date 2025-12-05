@@ -1,0 +1,32 @@
+# Tomcat
+server:
+  port: 8084
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: skydss-flightservice
+  profiles:
+    # 环境配置
+    active: test
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        # 服务注册地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+        namespace: test
+      #        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.52.149:8848}
+      #        namespace: 00cd5625-e40a-418b-aa41-44d2becd8942
+      config:
+        # 配置中心地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+        namespace: test
+        #        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.52.149:8848}
+        #        namespace: 00cd5625-e40a-418b-aa41-44d2becd8942
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

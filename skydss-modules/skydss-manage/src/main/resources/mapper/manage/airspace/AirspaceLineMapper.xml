@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.manage.mapper.AirspaceLineMapper">
+
+    <resultMap type="com.skydss.manage.entity.AirspaceLine" id="airspaceLineMap">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="airspaceRouteId" column="airspace_route_id"/>
+        <result property="aircraftModelId" column="aircraft_model_id"/>
+        <result property="heightTypeCode" column="height_type_code"/>
+        <result property="height" column="height"/>
+        <result property="climbTypeCode" column="climb_type_code"/>
+        <result property="metadata" column="metadata"/>
+        <result property="globalSpeed" column="global_speed"/>
+        <result property="takeoffSpeed" column="takeoff_speed"/>
+        <result property="length" column="length"/>
+        <result property="estimatedFlightTime" column="estimated_flight_time"/>
+        <result property="pointTypeCode" column="point_type_code"/>
+        <result property="aircraftYawAngleModelCode" column="aircraft_yaw_angle_model_code"/>
+        <result property="tiltAngleModelCode" column="tilt_angle_model_code"/>
+        <result property="finishedActionTypeCode" column="finished_action_type_code"/>
+        <result property="status" column="status"/>
+        <result property="isLocked" column="is_locked"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="deleted" column="deleted"/>
+    </resultMap>
+
+</mapper>

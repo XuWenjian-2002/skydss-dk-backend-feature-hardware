@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.manage.mapper.AirspaceRouteMapper">
+
+    <resultMap type="com.skydss.manage.entity.AirspaceRoute" id="airspaceRouteMap">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="metadata" column="metadata"/>
+        <result property="heightTypeCode" column="height_type_code"/>
+        <result property="height" column="height"/>
+        <result property="width" column="width"/>
+        <result property="status" column="status"/>
+        <result property="isLocked" column="is_locked"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="deleted" column="deleted"/>
+    </resultMap>
+
+</mapper>

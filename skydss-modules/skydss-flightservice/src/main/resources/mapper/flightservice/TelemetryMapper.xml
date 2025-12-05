@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.TelemetryMapper">
+    <select id="selectTrackPointsByTaskId" resultType="com.skydss.flightservice.domain.vo.TrackPointVO">
+        SELECT t.longitude,
+               t.latitude,
+               t.altitude,
+               t.ultrasonic,
+               t.timestamp
+        FROM d_telemetry t
+        WHERE t.task_id = #{taskId}
+        ORDER BY t.timestamp ASC
+    </select>
+
+    <!--
+        根据机场编号（hangar_id）和时间范围查询航迹点
+        时间范围：从计划执行时间（planExecTime）到预计结束时间（planExecTime + estimateExecDuration）
+        receive_time 是毫秒时间戳，将 LocalDateTime 转换为毫秒时间戳进行比较
+        使用 REPLACE 函数将 ISO 8601 格式中的 T 替换为空格，然后使用 TO_TIMESTAMP 解析
+    -->
+    <select id="selectTrackPointsByDroneSnAndTime" resultType="com.skydss.flightservice.domain.vo.TrackPointVO">
+        SELECT 
+            ds.longitude,
+            ds.latitude,
+            ds.height AS altitude,
+            ds.elevation AS ultrasonic,
+            ds.receive_time AS timestamp
+        FROM yd_drone_state ds
+        WHERE ds.hangar_id = #{droneSn}
+          AND ds.receive_time &gt; (EXTRACT(EPOCH FROM TO_TIMESTAMP(REPLACE(#{planExecTime}::text, 'T', ' '), 'YYYY-MM-DD HH24:MI:SS')) * 1000)::bigint
+          AND ds.receive_time &lt; (EXTRACT(EPOCH FROM TO_TIMESTAMP(REPLACE(#{estimateEndTime}::text, 'T', ' '), 'YYYY-MM-DD HH24:MI:SS')) * 1000)::bigint
+        ORDER BY ds.receive_time ASC
+    </select>
+</mapper>

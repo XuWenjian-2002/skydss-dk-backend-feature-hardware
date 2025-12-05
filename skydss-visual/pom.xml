@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.skydss</groupId>
+        <artifactId>skydss</artifactId>
+        <version>3.6.4</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>skydss-monitor</module>
+    </modules>
+
+    <artifactId>skydss-visual</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        skydss-visual图形化管理模块
+    </description>
+
+</project>

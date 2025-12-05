@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.FlightServiceTaskMapper">
+
+    <resultMap type="com.skydss.flightservice.domain.entity.FlightServiceTaskEntity" id="flightServiceTaskMap">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="taskModule" column="task_module"/>
+        <result property="tempId" column="temp_id"/>
+        <result property="airlineId" column="airline_id"/>
+        <result property="droneId" column="drone_id"/>
+        <result property="weekDays" column="week_days"/>
+        <result property="timePoints" column="time_points"/>
+        <result property="supervisorId" column="supervisor_id"/>
+        <result property="approveStatus" column="approve_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+
+    <resultMap type="com.skydss.flightservice.domain.vo.FlightServiceTaskVO" id="FlightServiceTaskVOMap">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="taskModule" column="task_module"/>
+        <result property="tempId" column="temp_id"/>
+        <result property="airlineId" column="airline_id"/>
+        <result property="droneId" column="drone_id"/>
+        <result property="weekDays" column="week_days" typeHandler="com.baomidou.mybatisplus.extension.handlers.FastjsonTypeHandler"/>
+        <result property="monthDays" column="month_days"/>
+        <result property="timePoints" column="time_points" typeHandler="com.baomidou.mybatisplus.extension.handlers.FastjsonTypeHandler"/>
+        <result property="executionPolicy" column="execution_policy"/>
+        <result property="supervisorId" column="supervisor_id"/>
+        <result property="approveStatus" column="approve_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="airlineName" column="al_name"/>
+        <result property="droneName" column="drone_name"/>
+        <result property="droneSn" column="drone_sn"/>
+
+        <association property="airline" javaType="com.skydss.flightservice.domain.vo.AirlineVO">
+            <result property="id" column="al_id"/>
+            <result property="name" column="al_name"/>
+            <result property="heightMode" column="al_height_mode"/>
+            <result property="metadataStr" column="al_metadata"/>
+            <result property="height" column="al_height"/>
+            <result property="distance" column="al_distance"/>
+        </association>
+
+        <collection property="taskAirlinePoints" ofType="com.skydss.flightservice.domain.entity.TaskAirlinePointEntity">
+            <result property="id" column="tap_id"/>
+            <result property="flightServiceTaskId" column="tap_flight_service_task_id"/>
+            <result property="airlineId" column="tap_airline_id"/>
+            <result property="sequence" column="tap_sequence"/>
+            <result property="speed" column="tap_speed"/>
+            <result property="actions" column="tap_actions" typeHandler="com.baomidou.mybatisplus.extension.handlers.FastjsonTypeHandler"/>
+        </collection>
+
+        <collection property="taskExecutionPlans" ofType="com.skydss.flightservice.domain.vo.TaskExecutionPlanSimpleVO">
+            <result property="id" column="tep_id"/>
+            <result property="planExecTime" column="tep_plan_exec_time"/>
+            <result property="estimateExecDuration" column="tep_estimate_exec_duration"/>
+            <result property="estimateEndTime" column="tep_estimate_end_time"/>
+            <result property="status" column="tep_status"/>
+            <result property="statusDescription" column="tep_status_description"/>
+            <result property="actualExecTime" column="tep_actual_exec_time"/>
+            <result property="actualEndTime" column="tep_actual_end_time"/>
+            <result property="nonExecReason" column="tep_non_exec_reason"/>
+        </collection>
+    </resultMap>
+
+    <!-- 公共查询字段 -->
+    <sql id="baseColumnList">
+        fst.id,
+        fst.name,
+        fst.task_module,
+        fst.temp_id,
+        fst.airline_id,
+        fst.drone_id,
+        fst.week_days,
+        fst.month_days,
+        fst.time_points,
+        fst.execution_policy,
+        fst.supervisor_id,
+        fst.approve_status,
+        fst.create_time,
+        fst.create_by,
+        fst.update_time,
+        fst.update_by,
+        dr.sn AS drone_sn,
+        dr.name AS drone_name,
+        al.id AS al_id,
+        al.name AS al_name,
+        al.height_mode AS al_height_mode,
+        al.metadata AS al_metadata,
+        al.height AS al_height,
+        al.distance AS al_distance,
+        tap.id AS tap_id,
+        tap.flight_service_task_id AS tap_flight_service_task_id,
+        tap.airline_id AS tap_airline_id,
+        tap.sequence AS tap_sequence,
+        tap.speed AS tap_speed,
+        tap.actions AS tap_actions,
+        tep.id AS tep_id,
+        tep.plan_exec_time AS tep_plan_exec_time,
+        tep.estimate_exec_duration AS tep_estimate_exec_duration,
+        tep.status AS tep_status,
+        tep.actual_exec_time AS tep_actual_exec_time,
+        tep.actual_end_time AS tep_actual_end_time,
+        tep.non_exec_reason AS tep_non_exec_reason
+    </sql>
+
+    <!-- 公共表连接 -->
+    <sql id="tableJoins">
+        FROM dss_flight_service_task fst
+            LEFT JOIN dss_airline al ON fst.airline_id = al.id
+            LEFT JOIN dss_drone dr ON fst.drone_id = dr.id
+            LEFT JOIN dss_task_airline_point tap ON fst.id = tap.flight_service_task_id
+            LEFT JOIN dss_task_execution_plan tep ON fst.id = tep.flight_service_task_id
+    </sql>
+
+    <select id="selectFlightServiceTaskWithDetails" resultMap="FlightServiceTaskVOMap">
+        SELECT
+        <include refid="baseColumnList"/>
+        <include refid="tableJoins"/>
+        WHERE fst.id = #{id}
+    </select>
+
+    <select id="selectFlightServiceTaskPage" resultMap="FlightServiceTaskVOMap">
+        SELECT
+            fst.id,
+            fst.name,
+            fst.task_module,
+            fst.temp_id,
+            fst.airline_id,
+            fst.drone_id,
+            fst.week_days,
+            fst.month_days,
+            fst.time_points,
+            fst.execution_policy,
+            fst.supervisor_id,
+            fst.approve_status,
+            fst.create_time,
+            fst.create_by,
+            fst.update_time,
+            fst.update_by,
+            dr.sn AS drone_sn,
+            dr.name AS drone_name,
+            al.id AS al_id,
+            al.name AS al_name,
+            al.height_mode AS al_height_mode,
+            al.metadata AS al_metadata,
+            al.height AS al_height,
+            al.distance AS al_distance
+        FROM dss_flight_service_task fst
+            LEFT JOIN dss_airline al ON fst.airline_id = al.id
+            LEFT JOIN dss_drone dr ON fst.drone_id = dr.id
+        <where>
+            <!-- 飞行服务名称模糊查询 -->
+            <if test="form.name != null and form.name != ''">
+                AND fst.name LIKE CONCAT('%', #{form.name}, '%')
+            </if>
+        </where>
+        ORDER BY fst.create_time DESC
+    </select>
+
+</mapper>

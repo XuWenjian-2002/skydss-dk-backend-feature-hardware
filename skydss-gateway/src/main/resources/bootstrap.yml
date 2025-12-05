@@ -1,0 +1,46 @@
+# Tomcat
+server:
+  port: 8282
+
+# Spring
+spring: 
+  application:
+    # 应用名称
+    name: skydss-gateway
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        namespace: eebaa479-0254-48b7-903b-22eafa9474c6
+        # 服务注册地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+      config:
+        namespace: eebaa479-0254-48b7-903b-22eafa9474c6
+        # 配置中心地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+        group: DEFAULT_GROUP
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+    sentinel:
+      # 取消控制台懒加载
+      eager: true
+      transport:
+        # 控制台地址
+        dashboard: 127.0.0.1:8718
+      # nacos配置持久化
+      datasource:
+        ds1:
+          nacos:
+            server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.107:8848}
+            dataId: sentinel-skydss-gateway
+            groupId: DEFAULT_GROUP
+            data-type: json
+            rule-type: gw-flow
+

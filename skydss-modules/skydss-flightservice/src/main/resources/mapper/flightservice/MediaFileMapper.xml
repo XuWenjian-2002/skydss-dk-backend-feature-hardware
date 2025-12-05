@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.skydss.flightservice.mapper.MediaFileMapper">
+    <resultMap type="com.skydss.flightservice.domain.entity.MediaFileEntity" id="mediaFileMap">
+        <result property="id" column="id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="filename" column="filename"/>
+        <result property="folderFlag" column="folder_flag"/>
+        <result property="fileType" column="file_type"/>
+        <result property="storagePath" column="storage_path"/>
+        <result property="fileSize" column="file_size"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="shootDevice" column="shoot_device"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+        <result property="height" column="height"/>
+        <result property="pitch" column="pitch"/>
+        <result property="direction" column="direction"/>
+        <result property="shootTime" column="shoot_time"/>
+        <result property="thumbnailPath" column="thumbnail_path"/>
+        <result property="taskId" column="task_id"/>
+        <result property="videoStart" column="video_start"/>
+        <result property="videoEnd" column="video_end"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+
+    <select id="selectMediaFilesByTaskId" resultMap="mediaFileMap">
+        SELECT
+            id,
+            parent_id,
+            filename,
+            folder_flag,
+            file_type,
+            storage_path,
+            file_size,
+            del_flag,
+            shoot_device,
+            latitude,
+            longitude,
+            height,
+            pitch,
+            direction,
+            shoot_time,
+            thumbnail_path,
+            task_id,
+            video_start,
+            video_end,
+            create_time,
+            create_by,
+            update_time,
+            update_by
+        FROM dss_media_file
+        WHERE
+            task_id = #{taskId}
+            AND del_flag = 0
+            AND folder_flag = 0
+            AND (file_type = 1 OR file_type = 2)
+        ORDER BY
+            shoot_time ASC
+    </select>
+</mapper>
+

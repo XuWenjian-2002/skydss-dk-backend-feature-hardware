@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="airchannel" name="airchannel" isExecutable="true">
+    <startEvent id="sid-933c5d5e-20ae-48fb-a2cf-3d2864f27b29"/>
+    <userTask id="sid-98acd7c7-d353-4e8f-af1a-c7080abbcdb1" name="管理员审批" activiti:assignee="${supervisor}">
+      <extensionElements>
+        <activiti:executionListener class="com.skydss.module.skydssactiviti.listener.DynamicAssigneeListener" event="take"/>
+      </extensionElements>
+    </userTask>
+    <endEvent id="sid-63bad649-d178-418f-9fbc-86dad618c784"/>
+    <sequenceFlow id="sid-6b08e85f-9638-4648-a476-7fb4b783dde1" sourceRef="sid-933c5d5e-20ae-48fb-a2cf-3d2864f27b29" targetRef="sid-98acd7c7-d353-4e8f-af1a-c7080abbcdb1"/>
+    <sequenceFlow id="sid-79722cc6-d506-47f0-aff6-64963bd35ada" sourceRef="sid-98acd7c7-d353-4e8f-af1a-c7080abbcdb1" targetRef="sid-63bad649-d178-418f-9fbc-86dad618c784"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_airchannel">
+    <bpmndi:BPMNPlane bpmnElement="airchannel" id="BPMNPlane_airchannel">
+      <bpmndi:BPMNShape id="shape-fb20edcc-4022-4087-b9c3-1f6e34e355b4" bpmnElement="sid-933c5d5e-20ae-48fb-a2cf-3d2864f27b29">
+        <omgdc:Bounds x="-25.0" y="-120.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-deca712e-f8b5-4db5-a89a-d0e730374643" bpmnElement="sid-98acd7c7-d353-4e8f-af1a-c7080abbcdb1">
+        <omgdc:Bounds x="-60.0" y="-50.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-027447f9-f050-4269-852d-19ea7e84c8be" bpmnElement="sid-63bad649-d178-418f-9fbc-86dad618c784">
+        <omgdc:Bounds x="-25.0" y="85.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-9aeb9a82-f1a3-44e1-a07c-531bf872f4b5" bpmnElement="sid-6b08e85f-9638-4648-a476-7fb4b783dde1">
+        <omgdi:waypoint x="-10.0" y="-90.0"/>
+        <omgdi:waypoint x="-10.0" y="-50.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-05423507-46cd-471e-8969-eda5b0323fde" bpmnElement="sid-79722cc6-d506-47f0-aff6-64963bd35ada">
+        <omgdi:waypoint x="-10.0" y="30.0"/>
+        <omgdi:waypoint x="-10.0" y="85.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

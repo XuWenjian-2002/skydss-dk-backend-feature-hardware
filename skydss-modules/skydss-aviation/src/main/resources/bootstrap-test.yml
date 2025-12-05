@@ -1,0 +1,24 @@
+# Spring
+spring:
+  cloud:
+    nacos:
+      username: ${NACOS_CONFIG_SERVER_USERNAME:nacos}
+      password: ${NACOS_CONFIG_SERVER_PASSWARD:nacos}
+      discovery:
+        namespace: test
+        # 服务注册地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.102:30006}
+      config:
+        namespace: test
+        # 配置中心地址
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:192.168.1.102:30006}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+
+
+
+
+
